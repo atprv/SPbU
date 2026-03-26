@@ -1,0 +1,36 @@
+#include <stdio.h>
+#include <stdlib.h>
+#define N 2001
+
+int main() 
+{
+    int n, p, res = 0, count, person;
+    int parents[N] = {0};
+    
+    scanf("%d", &n);
+    
+    for (int i = 1; i <= n; i++) 
+    {
+        scanf("%d", &p);
+        parents[i] = p;
+    }
+    
+    for (int i = 1; i <= n; i++) 
+    {
+        person = i;
+        count = 1;
+        
+        while (parents[person] != -1) 
+        {
+            person = parents[person];
+            count++;
+        }
+        
+        if (count > res)
+            res = count;
+    }
+    
+    printf("%d", res);
+    
+    return 0;
+}
